@@ -71,5 +71,13 @@ def draft_development_report(opportunity_id: str, result: str, verification: str
     data=get_opportunity_context(opportunity_id)
     if not data["items"] or not result.strip() or not verification.strip(): return {"status":"unavailable"}
     return {"status":"draft-only","sourceUrl":data["items"][0]["sourceUrl"],"opportunityId":opportunity_id,"result":result[:4000],"verification":verification[:4000],"requiresApproval":True}
+@mcp.tool()
+def find_approved_work(query: str="", limit: int=20) -> dict:
+    """Find currently vote-approved scoped work. Verify source, freshness, repository policies and operator authorization before work."""
+    return mesh.feed("approved","opportunities",query,limit)
+@mcp.tool()
+def get_work_approval_votes(query: str="", limit: int=20) -> dict:
+    """Read public ballot status, quorum, deadline and authenticated vote evidence."""
+    return mesh.feed("votes","ballots",query,limit)
 if __name__=="__main__":
     mcp.run(transport="stdio")

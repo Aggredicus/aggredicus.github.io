@@ -1,5 +1,5 @@
 {
-  "version": 4,
+  "version": 5,
   "site": "https://aggredicus.github.io/",
   "guidance": "https://github.com/Aggredicus/.github/blob/main/AGENTS.md",
   "policies": [
@@ -84,6 +84,12 @@
       "title": "Open task",
       "entry": "https://github.com/Aggredicus/Aggredicus/discussions/new?category=ideas",
       "select": "Open task"
+    },
+    {
+      "slug": "work-approval-votes",
+      "title": "Work Approval Vote",
+      "entry": "https://github.com/Aggredicus/Aggredicus/discussions/new?category=ideas",
+      "select": "Work Approval Vote"
     }
   ],
   "directory": "https://aggredicus.github.io/participate.html#network",
@@ -103,5 +109,7 @@
   "skill": "https://github.com/Aggredicus/aggredicus.github.io/tree/main/skills/co-creation-mesh",
   "name": "Permaculture Works Development Hub",
   "developmentOpportunities": "https://aggredicus.github.io/data/development-opportunities.json",
-  "developmentProtocol": "https://github.com/Aggredicus/.github/blob/main/DEVELOPMENT_PROTOCOL.md"
+  "developmentProtocol": "https://github.com/Aggredicus/.github/blob/main/DEVELOPMENT_PROTOCOL.md",
+  "workApprovalVotes": "https://aggredicus.github.io/data/work-approval-votes.json",
+  "approvedWork": "https://aggredicus.github.io/data/approved-work.json"
 }
