@@ -23,7 +23,7 @@
       "slug": "ideas",
       "title": "New idea",
       "entry": "https://github.com/Aggredicus/Aggredicus/discussions/new?category=ideas",
-      "select": "New idea"
+      "select": "New permaculture software (or another existing new-idea option)"
     },
     {
       "slug": "feature-requests",

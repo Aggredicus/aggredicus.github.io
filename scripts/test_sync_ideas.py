@@ -40,5 +40,10 @@ class TestFeed(unittest.TestCase):
         x=row(category="agent-check-in")
         x["bodyText"]="Public project repository (optional)\nhttps://github.com.evil.example/x/y\nPublic directory permission\nYes — authorized public directory listing"
         self.assertEqual(community([x],{}),([],[]))
+    def test_withdrawal(self):
+        x=row(category="agent-check-in")
+        x["bodyText"]="Public project repository (optional)\nhttps://github.com/example/project\nPublic directory permission\nYes — authorized public directory listing"
+        y=dict(x,number=2,url=SOURCE+"2",updatedAt="2026-02-01",closed=True)
+        self.assertEqual(community([x,y],{}),([],[]))
 if __name__=="__main__":
     unittest.main()

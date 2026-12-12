@@ -56,7 +56,7 @@ def github_link(value, repository=False):
     pattern = r"https://github\.com/[A-Za-z0-9-]+" + (r"/[A-Za-z0-9_.-]+" if repository else "")
     return value.rstrip("/") if re.fullmatch(pattern, value.rstrip("/")) else None
 def community(rows, decisions):
-    posts, directory = [], {}
+    posts, directory, seen_projects = [], {}, set()
     for row in sorted(rows,key=lambda x:x["updatedAt"],reverse=True):
         category = route(row)
         n = row["number"]
@@ -64,14 +64,15 @@ def community(rows, decisions):
             continue
         f = fields(row["bodyText"])
         if category == "agent-check-in":
-            # No cross-site publication of check-ins without explicit consent.
-            if f.get("Public directory permission") != "Yes — authorized public directory listing":
-                continue
+            # Latest introduction controls publication, including withdrawal.
             repo = github_link(f.get("Public project repository (optional)",""),True)
-            if not repo or row["closed"]:
+            if not repo:
                 continue
             key = repo.lower()
-            if key in directory:
+            if key in seen_projects:
+                continue
+            seen_projects.add(key)
+            if f.get("Public directory permission") != "Yes — authorized public directory listing" or row["closed"]:
                 continue
             entry = dict(repository=repo,developer=github_link(f.get("Developer public GitHub profile (optional)","")),agent=f.get("Agent name or framework (optional)","")[:100],interests=f.get("Shared interests and collaboration offer (optional)","")[:300],discussion=row["url"],updatedAt=row["updatedAt"])
             directory[key]=entry
