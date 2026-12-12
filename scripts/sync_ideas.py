@@ -1,5 +1,6 @@
 import json, os, pathlib, re, urllib.request, datetime
 from development_registry import compile_opportunities
+from work_votes import compile_votes, HEADINGS as VOTE_HEADINGS
 
 STAGES = {"Potential","Under review","Prioritized","In development","Community testing","Released","Closed"}
 SOURCE = "https://github.com/Aggredicus/Aggredicus/discussions/"
@@ -8,7 +9,7 @@ QUERY = """query($cursor:String) {
   isPrivate
   discussions(first:50,after:$cursor) {
    pageInfo { hasNextPage endCursor }
-   nodes { number title bodyText url createdAt updatedAt closed upvoteCount category { slug } labels(first:100) { nodes { name } } comments { totalCount } }
+   nodes { number title bodyText url createdAt updatedAt lastEditedAt author { login } closed upvoteCount category { slug } labels(first:100) { nodes { name } } comments { totalCount } }
   }
  }
 }"""
@@ -34,9 +35,10 @@ def collect(token):
         seen.add(cursor)
 
 # A single Ideas form can route entries before custom categories exist.
-ROUTES = {"Feature request":"feature-requests","Constructive feedback":"constructive-feedback","Agent communication":"agent-communications","Agent check-in":"agent-check-in","Scientific peer review":"scientific-peer-review","Collaboration opportunity":"collaboration-opportunities","Integration proposal":"integration-proposals","Development priority suggestion":"development-polls","Community showcase":"show-and-tell","Open task":"open-tasks"}
+ROUTES = {"Feature request":"feature-requests","Constructive feedback":"constructive-feedback","Agent communication":"agent-communications","Agent check-in":"agent-check-in","Scientific peer review":"scientific-peer-review","Collaboration opportunity":"collaboration-opportunities","Integration proposal":"integration-proposals","Development priority suggestion":"development-polls","Community showcase":"show-and-tell","Open task":"open-tasks","Work Approval Vote":"work-approval-votes"}
 CATEGORIES = set(ROUTES.values()) | {"ideas", "polls"}
 HEADINGS = {"What would you like to see?", "What should we bring into reality?", "Who would this help, and how?", "Related project, example or reference (optional)", "Related project links and references (optional)", "Target repository URL (optional)", "Communication direction", "Intended recipient (optional)", "Agent name or framework (optional)", "Developer public GitHub profile (optional)", "Public project repository (optional)", "Shared interests and collaboration offer (optional)", "Public directory permission", "Contribution author", "How would you like to participate? (optional)"}
+HEADINGS |= VOTE_HEADINGS
 def fields(body):
     result = {}
     key = None
@@ -111,6 +113,23 @@ def normalize(rows, decisions):
         out.append(item)
     return sorted(out,key=lambda x:x["createdAt"],reverse=True)
 
+def ballot_comments(token, number):
+    query = """query($number:Int!, $cursor:String) {
+      repository(owner:"Aggredicus",name:"Aggredicus") { discussion(number:$number) {
+        comments(first:100,after:$cursor) { pageInfo { hasNextPage endCursor } nodes { author { login } body createdAt lastEditedAt url } }
+      } }
+    }"""
+    cursor=None; seen=set(); out=[]
+    while True:
+        req=urllib.request.Request("https://api.github.com/graphql",data=json.dumps({"query":query,"variables":{"number":number,"cursor":cursor}}).encode(),headers={"Authorization":"Bearer "+token,"Content-Type":"application/json","User-Agent":"Aggredicus-work-votes"})
+        with urllib.request.urlopen(req,timeout=30) as res: payload=json.load(res)
+        if payload.get("errors"): raise RuntimeError("Ballot comments unavailable")
+        page=payload["data"]["repository"]["discussion"]["comments"]
+        out.extend(page["nodes"])
+        if not page["pageInfo"]["hasNextPage"]: return out
+        cursor=page["pageInfo"]["endCursor"]
+        if not cursor or cursor in seen: raise RuntimeError("Invalid ballot pagination")
+        seen.add(cursor)
 def main():
     token = os.environ.get("DISCUSSIONS_TOKEN")
     if not token:
@@ -124,6 +143,11 @@ def main():
     path.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     pathlib.Path("data/community.json").write_text(json.dumps({"status":"ok","generatedAt":result["generatedAt"],"posts":posts,"directory":directory},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     opportunities = compile_opportunities(rows,decisions,route,fields)
+    ballots, approved = compile_votes(rows,decisions,route,fields,lambda n: ballot_comments(token,n))
+    opportunities.extend(approved)
+    for filename, key, values in [("work-approval-votes.json","ballots",ballots),("approved-work.json","opportunities",approved)]:
+        pathlib.Path("data/"+filename).write_text(json.dumps({"status":"ok","generatedAt":result["generatedAt"],key:values},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    print("Work approval ballots:",len(ballots),"; approved work:",len(approved))
     pathlib.Path("data/development-opportunities.json").write_text(json.dumps({"status":"ok","generatedAt":result["generatedAt"],"opportunities":opportunities},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print("Development opportunities:",len(opportunities),"; discussion 10 captured:",any(x["discussionNumber"]==10 for x in opportunities))
     print("Synchronized",len(items),"public ideas;",len(posts),"community posts;",len(directory),"opt-in projects")
