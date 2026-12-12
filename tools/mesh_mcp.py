@@ -13,7 +13,7 @@ def find_open_tasks(query: str="", limit: int=20) -> dict:
     """Find invitations to explore and public open-task discussions; not assignments."""
     community=mesh.feed("community","posts","",50)
     community["items"]=mesh.filter([p for p in community["items"] if p.get("category")=="open-tasks" and not p.get("closed")],query,limit)
-    return {"invitations":mesh.list_data("opportunities",query,limit),"communityTasks":community}
+    return {"invitations":mesh.list_data("opportunities",query,limit),"communityTasks":community,"developmentOpportunities":mesh.feed("development","opportunities",query,limit)}
 @mcp.tool()
 def find_collaborators(query: str="", limit: int=20) -> dict:
     """Search self-reported, opt-in public introductions."""
@@ -48,5 +48,28 @@ def draft_feature_proposal(title: str, body: str) -> dict:
 def get_sponsorship_options() -> dict:
     """Return the optional public sponsorship link; never makes payments."""
     return sponsorship()
+@mcp.tool()
+def discover_development_opportunities(query: str="", limit: int=20) -> dict:
+    """Find live discussion-derived opportunities and their scoped activity boundaries."""
+    return mesh.feed("development","opportunities",query,limit)
+@mcp.tool()
+def get_opportunity_context(opportunity_id: str) -> dict:
+    """Get one opportunity and its source, acceptance criteria, claims and related work."""
+    data=mesh.feed("development","opportunities",opportunity_id,50)
+    data["items"]=[x for x in data["items"] if x.get("id")==opportunity_id.upper()]
+    return data
+@mcp.tool()
+def draft_task_claim(opportunity_id: str, scope: str) -> dict:
+    """Prepare a nonbinding claim request for operator review; never submits."""
+    data=get_opportunity_context(opportunity_id)
+    if not data["items"] or not scope.strip(): return {"status":"unavailable","notice":"Current opportunity and scope required."}
+    x=data["items"][0]
+    return {"status":"draft-only","sourceUrl":x["sourceUrl"],"opportunityId":x["id"],"scope":scope[:500],"requiresApproval":True,"notice":"Comment on the source discussion only with operator approval. A maintainer records an expiring advisory claim; this does not reserve work or grant permission."}
+@mcp.tool()
+def draft_development_report(opportunity_id: str, result: str, verification: str) -> dict:
+    """Prepare a traceable development report without posting."""
+    data=get_opportunity_context(opportunity_id)
+    if not data["items"] or not result.strip() or not verification.strip(): return {"status":"unavailable"}
+    return {"status":"draft-only","sourceUrl":data["items"][0]["sourceUrl"],"opportunityId":opportunity_id,"result":result[:4000],"verification":verification[:4000],"requiresApproval":True}
 if __name__=="__main__":
     mcp.run(transport="stdio")

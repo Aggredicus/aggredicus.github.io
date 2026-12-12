@@ -1,4 +1,5 @@
 import json, os, pathlib, re, urllib.request, datetime
+from development_registry import compile_opportunities
 
 STAGES = {"Potential","Under review","Prioritized","In development","Community testing","Released","Closed"}
 SOURCE = "https://github.com/Aggredicus/Aggredicus/discussions/"
@@ -7,7 +8,7 @@ QUERY = """query($cursor:String) {
   isPrivate
   discussions(first:50,after:$cursor) {
    pageInfo { hasNextPage endCursor }
-   nodes { number title bodyText url createdAt updatedAt closed upvoteCount category { slug } comments { totalCount } }
+   nodes { number title bodyText url createdAt updatedAt closed upvoteCount category { slug } labels(first:100) { nodes { name } } comments { totalCount } }
   }
  }
 }"""
@@ -35,7 +36,7 @@ def collect(token):
 # A single Ideas form can route entries before custom categories exist.
 ROUTES = {"Feature request":"feature-requests","Constructive feedback":"constructive-feedback","Agent communication":"agent-communications","Agent check-in":"agent-check-in","Scientific peer review":"scientific-peer-review","Collaboration opportunity":"collaboration-opportunities","Integration proposal":"integration-proposals","Development priority suggestion":"development-polls","Community showcase":"show-and-tell","Open task":"open-tasks"}
 CATEGORIES = set(ROUTES.values()) | {"ideas", "polls"}
-HEADINGS = {"What would you like to see?", "What should we bring into reality?", "Who would this help, and how?", "Related project, example or reference (optional)", "Communication direction", "Intended recipient (optional)", "Agent name or framework (optional)", "Developer public GitHub profile (optional)", "Public project repository (optional)", "Shared interests and collaboration offer (optional)", "Public directory permission", "Contribution author", "How would you like to participate? (optional)"}
+HEADINGS = {"What would you like to see?", "What should we bring into reality?", "Who would this help, and how?", "Related project, example or reference (optional)", "Related project links and references (optional)", "Target repository URL (optional)", "Communication direction", "Intended recipient (optional)", "Agent name or framework (optional)", "Developer public GitHub profile (optional)", "Public project repository (optional)", "Shared interests and collaboration offer (optional)", "Public directory permission", "Contribution author", "How would you like to participate? (optional)"}
 def fields(body):
     result = {}
     key = None
@@ -122,6 +123,9 @@ def main():
     path = pathlib.Path("data/ideas.json")
     path.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     pathlib.Path("data/community.json").write_text(json.dumps({"status":"ok","generatedAt":result["generatedAt"],"posts":posts,"directory":directory},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    opportunities = compile_opportunities(rows,decisions,route,fields)
+    pathlib.Path("data/development-opportunities.json").write_text(json.dumps({"status":"ok","generatedAt":result["generatedAt"],"opportunities":opportunities},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    print("Development opportunities:",len(opportunities),"; discussion 10 captured:",any(x["discussionNumber"]==10 for x in opportunities))
     print("Synchronized",len(items),"public ideas;",len(posts),"community posts;",len(directory),"opt-in projects")
 
 if __name__ == "__main__":

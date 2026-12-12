@@ -5,7 +5,7 @@ BASE = "https://aggredicus.github.io/"
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 FORM = "https://github.com/Aggredicus/Aggredicus/discussions/new?category=ideas"
 SPONSOR = "https://github.com/sponsors/Aggredicus"
-FILES = {"projects":"data/projects.json","opportunities":"data/opportunities.json","roadmap":"data/ideas.json","community":"data/community.json"}
+FILES = {"projects":"data/projects.json","opportunities":"data/opportunities.json","roadmap":"data/ideas.json","community":"data/community.json","development":"data/development-opportunities.json"}
 class Mesh:
     def __init__(self, fixture_root=None):
         self.fixture_root = pathlib.Path(fixture_root) if fixture_root else None
