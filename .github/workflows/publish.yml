@@ -23,6 +23,12 @@ jobs:
           persist-credentials: false
       - name: Test roadmap logic
         run: python3 -m unittest discover -s scripts -p 'test_*.py'
+      - name: Test local MCP protocol on main changes
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+        run: |
+          python3 -m venv .mcp-test
+          .mcp-test/bin/python -m pip install -r tools/requirements.txt
+          .mcp-test/bin/python scripts/check_mcp_protocol.py
       - name: Sync public discussions
         env:
           DISCUSSIONS_TOKEN: ${{ secrets.DISCUSSIONS_READ_TOKEN || github.token }}
@@ -30,8 +36,8 @@ jobs:
       - name: Assemble public site
         run: |
           mkdir -p _site/data
-          cp index.html style.css app.js mark.svg agents.html participate.html mesh.js llms.txt agent.json .nojekyll _site/
-          cp data/projects.json data/ideas.json data/community.json _site/data/
+          cp index.html style.css app.js mark.svg agents.html participate.html mesh.js llms.txt agent.json developers.html opportunities.html robots.txt sitemap.xml .nojekyll _site/
+          cp data/projects.json data/ideas.json data/community.json data/opportunities.json _site/data/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
