@@ -1,4 +1,4 @@
-# Co-Creation Mesh local MCP toolkit
+# Permaculture Works Development Hub local MCP toolkit
 
 Requires Python 3.10+ and an MCP client that supports local stdio servers. Clone this repository, make a virtual environment, then install the official Python SDK:
 
