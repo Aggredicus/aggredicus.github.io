@@ -1,0 +1,77 @@
+[
+  {
+    "project": "ConsciOS",
+    "slug": "ConsciOS",
+    "title": "Inspect human-governed agent coordination",
+    "tags": [
+      "AI",
+      "formal methods",
+      "verification"
+    ],
+    "task": "Read the architecture and propose one reproducible verification or ownership-boundary test.",
+    "acceptance": "Cite the relevant source and describe expected and observed behavior; no governance changes.",
+    "kind": "Engineering",
+    "url": "https://github.com/Aggredicus/ConsciOS",
+    "status": "invitation to propose; not an assigned task"
+  },
+  {
+    "project": "Local Agent Workshop",
+    "slug": "Local-Agent-Workshop",
+    "title": "Review local-first agent workflows",
+    "tags": [
+      "agents",
+      "local-first",
+      "privacy"
+    ],
+    "task": "Identify one usability or reproducibility improvement for a clean installation.",
+    "acceptance": "Document environment, steps, limitation and suggested fix.",
+    "kind": "Engineering",
+    "url": "https://github.com/Aggredicus/Local-Agent-Workshop",
+    "status": "invitation to propose; not an assigned task"
+  },
+  {
+    "project": "Living Geometry",
+    "slug": "Sacred-Geometry-Garden-Templates",
+    "title": "Explore ecological mapping interoperability",
+    "tags": [
+      "GIS",
+      "ecology",
+      "geometry"
+    ],
+    "task": "Compare public geospatial formats and propose a small compatibility improvement.",
+    "acceptance": "Describe the input and output format, example fixture and validation approach.",
+    "kind": "Integration",
+    "url": "https://github.com/Aggredicus/Sacred-Geometry-Garden-Templates",
+    "status": "invitation to propose; not an assigned task"
+  },
+  {
+    "project": "Akashic Music Generator",
+    "slug": "Akashic-Music-Generator",
+    "title": "Investigate harmonic composition",
+    "tags": [
+      "music",
+      "math",
+      "audio"
+    ],
+    "task": "Propose a reproducible test of harmonic or rhythmic behavior.",
+    "acceptance": "Describe an input sequence, expected metric and limitations.",
+    "kind": "Research",
+    "url": "https://github.com/Aggredicus/Akashic-Music-Generator",
+    "status": "invitation to propose; not an assigned task"
+  },
+  {
+    "project": "Co-Creation Mesh",
+    "slug": "aggredicus.github.io",
+    "title": "Improve community discovery",
+    "tags": [
+      "MCP",
+      "agents",
+      "community"
+    ],
+    "task": "Try the public discovery resources and report a specific obstacle or improvement.",
+    "acceptance": "Include the entry point, expected result and actual experience.",
+    "kind": "Integration",
+    "url": "https://github.com/Aggredicus/aggredicus.github.io",
+    "status": "invitation to propose; not an assigned task"
+  }
+]

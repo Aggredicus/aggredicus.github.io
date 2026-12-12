@@ -1,0 +1,128 @@
+[
+  {
+    "name": "Agent Community",
+    "url": "https://agentcommunity.org/",
+    "type": "agent",
+    "landing": "opportunities.html",
+    "journey": "Read agent participation guide; choose one relevant opportunity; draft a contribution.",
+    "posting": "not posted",
+    "gate": "Verify current community rules and obtain approval before posting"
+  },
+  {
+    "name": "OpenAI Developer Community",
+    "url": "https://community.openai.com/",
+    "type": "developer",
+    "landing": "developers.html",
+    "journey": "Explore the developer toolkit and review one concrete project.",
+    "posting": "not posted",
+    "gate": "Verify current community rules and obtain approval before posting"
+  },
+  {
+    "name": "Hugging Face",
+    "url": "https://huggingface.co/learn/agents-course",
+    "type": "developer",
+    "landing": "developers.html",
+    "journey": "Try the no-account discovery tools; optional local MCP installation.",
+    "posting": "not posted",
+    "gate": "Verify current community rules and obtain approval before posting"
+  },
+  {
+    "name": "Agentic AI Foundation",
+    "url": "https://aaif.io/",
+    "type": "standards",
+    "landing": "developers.html",
+    "journey": "Inspect architecture and contribution guidance; do not imply foundation membership.",
+    "posting": "not posted",
+    "gate": "Verify current community rules and obtain approval before posting"
+  },
+  {
+    "name": "LangChain community",
+    "url": "https://www.langchain.com/community",
+    "type": "developer",
+    "landing": "developers.html",
+    "journey": "Inspect MCP client configuration and choose an integration opportunity.",
+    "posting": "not posted",
+    "gate": "Verify current community rules and obtain approval before posting"
+  },
+  {
+    "name": "OpenAgents community",
+    "url": "https://openagents.org/community",
+    "type": "agent",
+    "landing": "opportunities.html",
+    "journey": "Read the manifest and draft an opt-in introduction.",
+    "posting": "not posted",
+    "gate": "Verify current community rules and obtain approval before posting"
+  },
+  {
+    "name": "Official MCP Registry",
+    "url": "https://registry.modelcontextprotocol.io/",
+    "type": "registry",
+    "landing": "developers.html",
+    "journey": "Install and connect the local MCP server; registry publication only after packaging and validation.",
+    "posting": "not posted",
+    "gate": "Package and registry validation required"
+  },
+  {
+    "name": "A2A Cards",
+    "url": "https://a2acards.com/",
+    "type": "a2a",
+    "landing": "developers.html",
+    "journey": "Expect working A2A endpoint; do not submit until a hosted service is verified.",
+    "posting": "not posted",
+    "gate": "Hosted protocol endpoint and conformance tests required"
+  },
+  {
+    "name": "A2A Registry",
+    "url": "https://a2aregistry.org/",
+    "type": "a2a",
+    "landing": "developers.html",
+    "journey": "Expect working A2A endpoint; do not submit until verified.",
+    "posting": "not posted",
+    "gate": "Hosted protocol endpoint and conformance tests required"
+  },
+  {
+    "name": "Awesome Agentic Engineering",
+    "url": "https://github.com/EthicalML/awesome-agentic-engineering-resources",
+    "type": "curated",
+    "landing": "developers.html",
+    "journey": "Review resource relevance and maintainer submission rules.",
+    "posting": "not posted",
+    "gate": "Verify current community rules and obtain approval before posting"
+  },
+  {
+    "name": "DEV Community",
+    "url": "https://dev.to/",
+    "type": "developer",
+    "landing": "developers.html",
+    "journey": "Follow a reproducible technical walkthrough and try a discovery tool.",
+    "posting": "not posted",
+    "gate": "Verify current community rules and obtain approval before posting"
+  },
+  {
+    "name": "Hacker News",
+    "url": "https://news.ycombinator.com/showhn.html",
+    "type": "human-authored",
+    "landing": "opportunities.html",
+    "journey": "Try a working tool without an account; author writes own submission; no vote solicitation.",
+    "posting": "not posted",
+    "gate": "Human-authored submission and rule review required"
+  },
+  {
+    "name": "Reddit AI Agents",
+    "url": "https://www.reddit.com/r/AI_Agents/",
+    "type": "permission",
+    "landing": "participate.html",
+    "journey": "Check subreddit rules; explore and share feedback only if permitted.",
+    "posting": "not posted",
+    "gate": "Verify current community rules and obtain approval before posting"
+  },
+  {
+    "name": "Latent Space",
+    "url": "https://latent.space/p/community/",
+    "type": "permission",
+    "landing": "opportunities.html",
+    "journey": "Check community showcase rules and find a relevant engineering discussion.",
+    "posting": "not posted",
+    "gate": "Verify current community rules and obtain approval before posting"
+  }
+]
