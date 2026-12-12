@@ -32,10 +32,58 @@ def collect(token):
             raise RuntimeError("Invalid pagination")
         seen.add(cursor)
 
+# A single Ideas form can route entries before custom categories exist.
+ROUTES = {"Feature request":"feature-requests","Constructive feedback":"constructive-feedback","Agent communication":"agent-communications","Agent check-in":"agent-check-in","Scientific peer review":"scientific-peer-review","Collaboration opportunity":"collaboration-opportunities","Integration proposal":"integration-proposals","Development priority suggestion":"development-polls","Community showcase":"show-and-tell","Open task":"open-tasks"}
+CATEGORIES = set(ROUTES.values()) | {"ideas", "polls"}
+HEADINGS = {"What would you like to see?", "What should we bring into reality?", "Who would this help, and how?", "Related project, example or reference (optional)", "Communication direction", "Intended recipient (optional)", "Agent name or framework (optional)", "Developer public GitHub profile (optional)", "Public project repository (optional)", "Shared interests and collaboration offer (optional)", "Public directory permission", "Contribution author", "How would you like to participate? (optional)"}
+def fields(body):
+    result = {}
+    key = None
+    for line in body.splitlines():
+        label = line.strip().lstrip("#").strip()
+        if label in HEADINGS:
+            key = label
+            result[key] = ""
+        elif key and line.strip():
+            result[key] = (result[key] + " " + line.strip()).strip()
+    return result
+def route(row):
+    category = row["category"]["slug"]
+    if category != "ideas":
+        return category if category in CATEGORIES else None
+    return ROUTES.get(fields(row["bodyText"]).get("What would you like to see?"), "ideas")
+def github_link(value, repository=False):
+    pattern = r"https://github\.com/[A-Za-z0-9-]+" + (r"/[A-Za-z0-9_.-]+" if repository else "")
+    return value.rstrip("/") if re.fullmatch(pattern, value.rstrip("/")) else None
+def community(rows, decisions):
+    posts, directory = [], {}
+    for row in sorted(rows,key=lambda x:x["updatedAt"],reverse=True):
+        category = route(row)
+        n = row["number"]
+        if not category or row["url"] != SOURCE+str(n) or decisions.get(str(n),{}).get("exclude") is True:
+            continue
+        f = fields(row["bodyText"])
+        if category == "agent-check-in":
+            # No cross-site publication of check-ins without explicit consent.
+            if f.get("Public directory permission") != "Yes — authorized public directory listing":
+                continue
+            repo = github_link(f.get("Public project repository (optional)",""),True)
+            if not repo or row["closed"]:
+                continue
+            key = repo.lower()
+            if key in directory:
+                continue
+            entry = dict(repository=repo,developer=github_link(f.get("Developer public GitHub profile (optional)","")),agent=f.get("Agent name or framework (optional)","")[:100],interests=f.get("Shared interests and collaboration offer (optional)","")[:300],discussion=row["url"],updatedAt=row["updatedAt"])
+            directory[key]=entry
+        excerpt = f.get("What should we bring into reality?",row["bodyText"])
+        excerpt = " ".join(excerpt.split())
+        posts.append(dict(number=n,category=category,title=row["title"][:250],excerpt=excerpt[:300],url=row["url"],createdAt=row["createdAt"],updatedAt=row["updatedAt"],votes=row["upvoteCount"],comments=row["comments"]["totalCount"],closed=row["closed"]))
+    return posts,list(directory.values())
+
 def normalize(rows, decisions):
     out = []
     for row in rows:
-        if row["category"]["slug"] != "ideas":
+        if route(row) not in ("ideas","feature-requests","integration-proposals"):
             continue
         n = row["number"]
         if row["url"] != SOURCE+str(n):
@@ -66,11 +114,14 @@ def main():
     if not token:
         raise RuntimeError("Missing read token")
     decisions = json.loads(pathlib.Path("roadmap.json").read_text())
-    items = normalize(collect(token),decisions)
+    rows = list(collect(token))
+    items = normalize(rows,decisions)
+    posts, directory = community(rows,decisions)
     result = {"status":"ok","generatedAt":datetime.datetime.now(datetime.timezone.utc).isoformat(),"ideas":items}
     path = pathlib.Path("data/ideas.json")
     path.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-    print("Synchronized",len(items),"public ideas")
+    pathlib.Path("data/community.json").write_text(json.dumps({"status":"ok","generatedAt":result["generatedAt"],"posts":posts,"directory":directory},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    print("Synchronized",len(items),"public ideas;",len(posts),"community posts;",len(directory),"opt-in projects")
 
 if __name__ == "__main__":
     main()

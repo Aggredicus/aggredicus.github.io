@@ -30,8 +30,8 @@ jobs:
       - name: Assemble public site
         run: |
           mkdir -p _site/data
-          cp index.html style.css app.js mark.svg agents.html llms.txt agent.json .nojekyll _site/
-          cp data/projects.json data/ideas.json _site/data/
+          cp index.html style.css app.js mark.svg agents.html participate.html mesh.js llms.txt agent.json .nojekyll _site/
+          cp data/projects.json data/ideas.json data/community.json _site/data/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
