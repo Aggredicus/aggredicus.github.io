@@ -29,5 +29,8 @@ class VoteTests(unittest.TestCase):
         r=row();r["closed"]=True
         self.assertEqual(evaluate([vote("alice","APPROVE"),vote("bob","APPROVE")],r=r)[1],[])
     def test_bad_threshold_and_target(self):
-        for old,new in [("Minimum approvals (optional)\n2","Minimum approvals (optional)\n1"),("Aggredicus/example","other/example"),("Aggredicus/example","Aggredicus/.github")]:
+        for old,new in [("Minimum approvals (optional)\n2","Minimum approvals (optional)\n1"),("Aggredicus/example","other/example"),("Aggredicus/example","Aggredicus/.github"),("Aggredicus/example","Aggredicus/ConsciOS"),("Aggredicus/example","Aggredicus/..")]:
             r=row();r["bodyText"]=r["bodyText"].replace(old,new);self.assertIsNone(ballot(r,fields))
+    def test_deleted_author(self):
+        r=row();r["author"]=None
+        self.assertEqual(evaluate([],r=r)[0][0]["status"],"invalid")

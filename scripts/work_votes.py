@@ -13,7 +13,7 @@ HEADINGS={VOTERS,QUORUM,THRESHOLD,HOURS,SCOPE,CRITERIA,ORIGIN}
 def date(s):
     return dt.datetime.fromisoformat(s.replace("Z","+00:00"))
 def ballot(row,fields):
-    if row.get("author",{}).get("login","").lower()!="aggredicus" or row.get("lastEditedAt") or row["url"]!=SOURCE+str(row["number"]): return None
+    if (row.get("author") or {}).get("login","").lower()!="aggredicus" or row.get("lastEditedAt") or row["url"]!=SOURCE+str(row["number"]): return None
     f=fields(row["bodyText"])
     raw=f.get(VOTERS,"")
     people=raw.replace(","," ").split()
@@ -32,7 +32,7 @@ def ballot(row,fields):
     target=f.get("Target repository URL (optional)","").strip()
     scope=f.get(SCOPE,"").strip()
     criteria=f.get(CRITERIA,"").strip()
-    if not own_repo(target) or target.rstrip("/").lower() in ("https://github.com/aggredicus/.github","https://github.com/aggredicus/aggredicus","https://github.com/aggredicus/aggredicus.github.io","https://github.com/aggredicus/conscious") or not 1<=len(scope)<=2000 or not 1<=len(criteria)<=2000: return None
+    if not own_repo(target) or target.rstrip("/").lower() in ("https://github.com/aggredicus/.github","https://github.com/aggredicus/aggredicus","https://github.com/aggredicus/aggredicus.github.io","https://github.com/aggredicus/conscios","https://github.com/aggredicus/.","https://github.com/aggredicus/..") or not 1<=len(scope)<=2000 or not 1<=len(criteria)<=2000: return None
     origin=f.get(ORIGIN,"").strip().lstrip("#")
     return dict(voters=voters,quorum=quorum,threshold=threshold,openedAt=start.isoformat(),deadline=end.isoformat(),targetRepository=target,scope=scope,acceptanceCriteria=[criteria],originDiscussion=SOURCE+origin if re.fullmatch(r"[1-9][0-9]*",origin) else None,relatedProjects=links(f.get("Related project links and references (optional)","")))
 def tally(row,config,comments,now):
@@ -59,7 +59,7 @@ def compile_votes(rows,decisions,route,fields,load_comments,now=None):
     for row in rows:
         if route(row)!="work-approval-votes": continue
         n=row["number"]; decision=decisions.get(str(n),{})
-        if decision.get("exclude") is True: continue
+        if decision.get("exclude") is True or row["url"]!=SOURCE+str(n): continue
         base=dict(id=f"VOTE-{n:04d}",discussionNumber=n,sourceUrl=row["url"],title=row["title"][:250],updatedAt=row["updatedAt"])
         config=ballot(row,fields)
         if not config:
