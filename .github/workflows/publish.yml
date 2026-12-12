@@ -1,0 +1,51 @@
+name: Synchronize community ideas and publish site
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17,47 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: read
+      discussions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test roadmap logic
+        run: python3 -m unittest discover -s scripts -p 'test_*.py'
+      - name: Sync public discussions
+        env:
+          DISCUSSIONS_TOKEN: ${{ secrets.DISCUSSIONS_READ_TOKEN || github.token }}
+        run: python3 scripts/sync_ideas.py
+      - name: Assemble public site
+        run: |
+          mkdir -p _site/data
+          cp index.html style.css app.js mark.svg agents.html llms.txt agent.json .nojekyll _site/
+          cp data/projects.json data/ideas.json _site/data/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
