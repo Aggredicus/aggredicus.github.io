@@ -42,3 +42,7 @@ Run `python3 -m unittest discover -s scripts -p 'test_*.py'`. Serve locally with
 ## Discovery and pre-publication rehearsal
 
 [Developer toolkit](https://aggredicus.github.io/developers.html) · [Opportunities](https://aggredicus.github.io/opportunities.html) · [MCP setup](tools/README.md) · [Launch rehearsal](launch/README.md). Public search-indexable pages, robots.txt and sitemap are included. The local MCP server uses public JSON only. No external community postings or registry listings are performed. Hosted A2A, search registration and analytics are separate activation tasks.
+
+## Discussion-driven development
+
+The sync compiles eligible open ideas, feature requests, integrations and open tasks into `data/development-opportunities.json`; default is exploration. Optional target and related links are contributor suggestions, not authorization. A matching permission label and maintainer-controlled `roadmap.json` entry with `permission`, `targetRepository`, `scope` and `acceptanceCriteria` are required for higher phases. `human-review-required` overrides. Advisory `claims` entries contain contributor, scope, expiresAt (ISO UTC); `relatedWork` lists associated issues/PRs. Closed, released, excluded and completed discussions leave the active queue. See [development protocol](https://github.com/Aggredicus/.github/blob/main/DEVELOPMENT_PROTOCOL.md). Cross-repository event refresh is optional; scheduled sync is fallback. No automatic code execution, posting, issue creation or merge.
