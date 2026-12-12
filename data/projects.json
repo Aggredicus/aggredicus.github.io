@@ -1,0 +1,178 @@
+[
+  {
+    "name": "Living Geometry",
+    "slug": "Sacred-Geometry-Garden-Templates",
+    "category": "Permaculture & geometry",
+    "description": "sacred geometry for landscape design.",
+    "url": "https://github.com/Aggredicus/Sacred-Geometry-Garden-Templates",
+    "demo": "https://aggredicus.github.io/Sacred-Geometry-Garden-Templates/"
+  },
+  {
+    "name": "Hex Map Designer",
+    "slug": "permaculture-hex-map-editor",
+    "category": "Permaculture & geometry",
+    "description": "hexagonal garden planning.",
+    "url": "https://github.com/Aggredicus/permaculture-hex-map-editor",
+    "demo": "https://permaculture-works-website.dillonmichaellee.workers.dev/tools/hex-map"
+  },
+  {
+    "name": "Drafting Tool Fundamentals",
+    "slug": "Drafting-Tool-Fundamentals",
+    "category": "Permaculture & geometry",
+    "description": "learn geometric construction through play.",
+    "url": "https://github.com/Aggredicus/Drafting-Tool-Fundamentals",
+    "demo": "https://aggredicus.github.io/Drafting-Tool-Fundamentals/"
+  },
+  {
+    "name": "PermaSurvey FlightOps",
+    "slug": "PermaSurvey-FlightOps",
+    "category": "Permaculture & geometry",
+    "description": "drone survey planning for ecological design.",
+    "url": "https://github.com/Aggredicus/PermaSurvey-FlightOps",
+    "demo": null
+  },
+  {
+    "name": "Permaculture Agent",
+    "slug": "Permaculture-Agent",
+    "category": "Permaculture & geometry",
+    "description": "exploratory AI-assisted regenerative design.",
+    "url": "https://github.com/Aggredicus/Permaculture-Agent",
+    "demo": null
+  },
+  {
+    "name": "Akashic Music Generator",
+    "slug": "Akashic-Music-Generator",
+    "category": "Music & sound",
+    "description": "explore mathematical melody spaces.",
+    "url": "https://github.com/Aggredicus/Akashic-Music-Generator",
+    "demo": "https://aggredicus.github.io/Akashic-Music-Generator/"
+  },
+  {
+    "name": "Tonnetz Resonance Studio",
+    "slug": "Tonnetz-Resonance-Studio",
+    "category": "Music & sound",
+    "description": "play the geometry of harmony.",
+    "url": "https://github.com/Aggredicus/Tonnetz-Resonance-Studio",
+    "demo": "https://aggredicus.github.io/Tonnetz-Resonance-Studio/"
+  },
+  {
+    "name": "Flora Harmonica",
+    "slug": "Flower-of-Life-Tone-Synthesizer",
+    "category": "Music & sound",
+    "description": "Flower of Life polyphonic instrument.",
+    "url": "https://github.com/Aggredicus/Flower-of-Life-Tone-Synthesizer",
+    "demo": "https://aggredicus.github.io/Flower-of-Life-Tone-Synthesizer/"
+  },
+  {
+    "name": "DAW Universalis",
+    "slug": "DAW-Universalis",
+    "category": "Music & sound",
+    "description": "turn planetary rhythms into music.",
+    "url": "https://github.com/Aggredicus/DAW-Universalis",
+    "demo": "https://aggredicus.github.io/DAW-Universalis/"
+  },
+  {
+    "name": "Harmonic Choreography Studio",
+    "slug": "3D-Geometric-Chord-Progressions",
+    "category": "Music & sound",
+    "description": "compose on geometric solids.",
+    "url": "https://github.com/Aggredicus/3D-Geometric-Chord-Progressions",
+    "demo": "https://aggredicus.github.io/3D-Geometric-Chord-Progressions/"
+  },
+  {
+    "name": "Svara Chant Looper",
+    "slug": "Svara-Chant-Backing-Track-Looper",
+    "category": "Music & sound",
+    "description": "Sanskrit chant accompaniment.",
+    "url": "https://github.com/Aggredicus/Svara-Chant-Backing-Track-Looper",
+    "demo": "https://aggredicus.github.io/Svara-Chant-Backing-Track-Looper/"
+  },
+  {
+    "name": "Svara Lab",
+    "slug": "Svara-Lab",
+    "category": "Music & sound",
+    "description": "touch-based Sanskrit voice synthesis.",
+    "url": "https://github.com/Aggredicus/Svara-Lab",
+    "demo": null
+  },
+  {
+    "name": "Chimera",
+    "slug": "chimera-vocal-synth",
+    "category": "Music & sound",
+    "description": "physical-modeling voice synthesis.",
+    "url": "https://github.com/Aggredicus/chimera-vocal-synth",
+    "demo": null
+  },
+  {
+    "name": "The Helitron Atlas",
+    "slug": "The-Helitron-Atlas-GMO-Toolset",
+    "category": "Science & mathematical exploration",
+    "description": "explore mobile DNA and genome engineering hypotheses.",
+    "url": "https://github.com/Aggredicus/The-Helitron-Atlas-GMO-Toolset",
+    "demo": "https://aggredicus.github.io/The-Helitron-Atlas-GMO-Toolset/"
+  },
+  {
+    "name": "Conical Diffraction Lab",
+    "slug": "Conical-Diffraction-Laser-Demo",
+    "category": "Science & mathematical exploration",
+    "description": "experiment with optical models.",
+    "url": "https://github.com/Aggredicus/Conical-Diffraction-Laser-Demo",
+    "demo": "https://aggredicus.github.io/Conical-Diffraction-Laser-Demo/"
+  },
+  {
+    "name": "Mahāyuga Planetary Ephemeris",
+    "slug": "Mahayuga-Planetary-Ephemeris",
+    "category": "Science & mathematical exploration",
+    "description": "planetary positions and traditional natal charts.",
+    "url": "https://github.com/Aggredicus/Mahayuga-Planetary-Ephemeris",
+    "demo": "https://aggredicus.github.io/Mahayuga-Planetary-Ephemeris/"
+  },
+  {
+    "name": "KairOS Astrology Engine",
+    "slug": "KairOS-Astrology-Engine",
+    "category": "Science & mathematical exploration",
+    "description": "experimental, unvalidated astrological timing models.",
+    "url": "https://github.com/Aggredicus/KairOS-Astrology-Engine",
+    "demo": null
+  },
+  {
+    "name": "ConsciOS",
+    "slug": "ConsciOS",
+    "category": "Computational intelligence",
+    "description": "experimental cognitive architecture.",
+    "url": "https://github.com/Aggredicus/ConsciOS",
+    "demo": null
+  },
+  {
+    "name": "Local Agent Workshop",
+    "slug": "Local-Agent-Workshop",
+    "category": "Computational intelligence",
+    "description": "local-first, human-governed agent development.",
+    "url": "https://github.com/Aggredicus/Local-Agent-Workshop",
+    "demo": null
+  },
+  {
+    "name": "Phenomenal Engine",
+    "slug": "Phenomenal-Engine",
+    "category": "Games & interactive storytelling",
+    "description": "simulation-first interactive fiction.",
+    "url": "https://github.com/Aggredicus/Phenomenal-Engine",
+    "demo": null
+  },
+  {
+    "name": "The Great Labyrinth of Egypt",
+    "slug": "The-Great-Labyrinth-of-Egypt",
+    "category": "Games & interactive storytelling",
+    "description": "mythic puzzle RPG.",
+    "url": "https://github.com/Aggredicus/The-Great-Labyrinth-of-Egypt",
+    "demo": null
+  },
+  {
+    "name": "TAFL Atlas",
+    "slug": "TAFL-Kings-Table-Browser-Game",
+    "category": "Games & interactive storytelling",
+    "description": "play traditional tafl board games.",
+    "url": "https://github.com/Aggredicus/TAFL-Kings-Table-Browser-Game",
+    "demo": "https://aggredicus.github.io/TAFL-Kings-Table-Browser-Game/"
+  }
+]
