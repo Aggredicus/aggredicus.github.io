@@ -111,5 +111,13 @@
   "developmentOpportunities": "https://aggredicus.github.io/data/development-opportunities.json",
   "developmentProtocol": "https://github.com/Aggredicus/.github/blob/main/DEVELOPMENT_PROTOCOL.md",
   "workApprovalVotes": "https://aggredicus.github.io/data/work-approval-votes.json",
-  "approvedWork": "https://aggredicus.github.io/data/approved-work.json"
+  "approvedWork": "https://aggredicus.github.io/data/approved-work.json",
+  "featuredDevelopmentPriority": {
+    "title": "3D permaculture design",
+    "repository": "https://github.com/Aggredicus/Gaussian-Splat-Lite",
+    "roadmap": "https://github.com/Aggredicus/Gaussian-Splat-Lite#development-roadmap",
+    "overview": "https://aggredicus.github.io/#featured-priority",
+    "contributionEntry": "https://github.com/Aggredicus/Aggredicus/discussions/new?category=ideas",
+    "authorization": "Discovery and proposals only; existing development protocol and operator authorization apply. Public release rights review pending."
+  }
 }
