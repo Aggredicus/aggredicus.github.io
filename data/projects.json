@@ -1,10 +1,10 @@
 [
   {
     "name": "Permaculture Terrain Explorer",
-    "slug": "Gaussian-Splat-Lite",
+    "slug": "Permaculture-Terrain-Explorer",
     "category": "Permaculture & geometry",
     "description": "Featured development priority: 3D landscape design, LiDAR terrain analysis and first-person exploration. Public-release rights review pending.",
-    "url": "https://github.com/Aggredicus/Gaussian-Splat-Lite",
+    "url": "https://github.com/Aggredicus/Permaculture-Terrain-Explorer",
     "demo": null
   },
   {
