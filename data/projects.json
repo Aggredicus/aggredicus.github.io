@@ -1,5 +1,13 @@
 [
   {
+    "name": "Digital Twin Studio / Gaussian Splat Lite",
+    "slug": "Gaussian-Splat-Lite",
+    "category": "Permaculture & geometry",
+    "description": "Featured development priority: 3D landscape design, LiDAR terrain analysis and first-person exploration. Public-release rights review pending.",
+    "url": "https://github.com/Aggredicus/Gaussian-Splat-Lite",
+    "demo": null
+  },
+  {
     "name": "Living Geometry",
     "slug": "Sacred-Geometry-Garden-Templates",
     "category": "Permaculture & geometry",
