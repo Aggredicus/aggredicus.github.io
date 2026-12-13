@@ -113,7 +113,7 @@
   "workApprovalVotes": "https://aggredicus.github.io/data/work-approval-votes.json",
   "approvedWork": "https://aggredicus.github.io/data/approved-work.json",
   "featuredDevelopmentPriority": {
-    "title": "3D permaculture design",
+    "title": "Permaculture Terrain Explorer",
     "repository": "https://github.com/Aggredicus/Gaussian-Splat-Lite",
     "roadmap": "https://github.com/Aggredicus/Gaussian-Splat-Lite#development-roadmap",
     "overview": "https://aggredicus.github.io/#featured-priority",
